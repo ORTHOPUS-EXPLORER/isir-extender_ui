@@ -1,0 +1,26 @@
+{
+    "name": "Extender UI",
+    "build": {
+        "context": "..",
+        "dockerfile": "../Dockerfile"
+    },
+    "runArgs": [
+        "--name=extender-ui",
+        // network access to host interfaces, e.g. eth0
+        "--network=host"
+    ],
+    "workspaceFolder": "/usr/app",
+    "workspaceMount": "source=${localWorkspaceFolder},target=${containerWorkspaceFolder},type=bind",
+    "postCreateCommand": "npm install && npm run build",
+    "remoteEnv": {},
+    "mounts": [],
+    "features": {},
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            },
+            "extensions": []
+        }
+    }
+}
